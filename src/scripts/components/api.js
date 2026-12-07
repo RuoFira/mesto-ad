@@ -1,7 +1,7 @@
 const config = {
-  baseUrl: "https://mesto.nomoreparties.co/v1/ВАШ_ИДЕНТИФИКАТОР_ГРУППЫ",
+  baseUrl: "https://mesto.nomoreparties.co/v1/apf-cohort-203",
   headers: {
-    authorization: "ВАШ_ЛИЧНЫЙ_ТОКЕН",
+    authorization: "b19acdce-1e89-43b1-918c-6bdf6df61f8b",
     "Content-Type": "application/json",
   },
 };
