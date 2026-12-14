@@ -13,6 +13,10 @@ export const isCardLikedByUser = (likes = [], userId) => {
   return likes.some((user) => user._id === userId);
 };
 
+export const isCardLiked = (likeButton) => {
+  return likeButton.classList.contains("card__like-button_is-active");
+};
+
 export const updateCardLikes = (likeButton, likeCountElement, likes = [], userId) => {
   likeButton.classList.toggle(
     "card__like-button_is-active",
