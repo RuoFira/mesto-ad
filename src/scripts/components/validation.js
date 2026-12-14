@@ -17,15 +17,12 @@ const hideInputError = (formElement, inputElement, settings) => {
 };
 
 const checkInputValidity = (formElement, inputElement, settings) => {
-  if (inputElement.dataset.pattern) {
-    const regex = new RegExp(inputElement.dataset.pattern);
-    if (inputElement.value.trim() !== "" && !regex.test(inputElement.value)) {
-      inputElement.setCustomValidity(
-        inputElement.dataset.errorMessage || "Некорректный формат"
-      );
-    } else {
-      inputElement.setCustomValidity("");
-    }
+  inputElement.setCustomValidity("");
+
+  if (inputElement.validity.patternMismatch) {
+    inputElement.setCustomValidity(
+      inputElement.dataset.errorMessage || "Некорректный формат"
+    );
   }
 
   if (!inputElement.validity.valid) {
