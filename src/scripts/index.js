@@ -10,8 +10,8 @@ import {
 import {
   createCardElement,
   deleteCard,
-  isCardLikedByUser,
   updateCardLikes,
+  isCardLiked,
 } from "./components/card.js";
 import {
   openModalWindow,
@@ -29,7 +29,6 @@ const validationSettings = {
   errorClass: "popup__error_visible",
 };
 
-// DOM узлы
 const placesWrap = document.querySelector(".places__list");
 
 const profileFormModalWindow = document.querySelector(".popup_type_edit");
@@ -60,7 +59,7 @@ const avatarForm = avatarFormModalWindow.querySelector(".popup__form");
 const avatarInput = avatarForm.querySelector(".popup__input");
 const avatarSubmitButton = avatarForm.querySelector(".popup__button");
 
-// Вариант 1: модальное окно статистики карточки
+
 const cardInfoModalWindow = document.querySelector(".popup_type_info");
 const cardInfoTitle = cardInfoModalWindow ? cardInfoModalWindow.querySelector(".popup__title") : null;
 const cardInfoList = cardInfoModalWindow ? cardInfoModalWindow.querySelector(".popup__info") : null;
@@ -140,7 +139,7 @@ const handlePreviewPicture = ({ name, link }) => {
 };
 
 const handleLikeCard = (likeButton, likeCountElement, cardId) => {
-  const isLiked = likeButton.classList.contains("card__like-button_is-active");
+  const isLiked = isCardLiked(likeButton);
   changeLikeCardStatus(cardId, isLiked)
     .then((updatedCard) => {
       updateCardLikes(likeButton, likeCountElement, updatedCard.likes, currentUserId);
@@ -226,7 +225,6 @@ const handleCardFormSubmit = (evt) => {
     });
 };
 
-// EventListeners
 profileForm.addEventListener("submit", handleProfileFormSubmit);
 cardForm.addEventListener("submit", handleCardFormSubmit);
 avatarForm.addEventListener("submit", handleAvatarFromSubmit);
